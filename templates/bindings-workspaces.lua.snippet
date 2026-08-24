@@ -1,0 +1,28 @@
+-- >>> hyprland-workspaces-6-10 BEGIN >>>
+-- Direct workspace shortcuts. Hyprland numbers workspace 10 as the 0 key.
+local hyprland_workspace_shortcuts = {
+  ["6"] = 6,
+  ["7"] = 7,
+  ["8"] = 8,
+  ["9"] = 9,
+  ["0"] = 10,
+}
+
+for key, workspace in pairs(hyprland_workspace_shortcuts) do
+  hl.unbind("SUPER + " .. key)
+  o.bind("SUPER + " .. key, "Workspace " .. tostring(workspace), hl.dsp.focus({ workspace = tostring(workspace) }))
+end
+
+-- Cycle workspaces only on the monitor that currently has focus.
+hl.unbind("SUPER + LEFT")
+hl.unbind("SUPER + RIGHT")
+o.bind("SUPER + LEFT", "Previous workspace on this monitor", hl.dsp.focus({ workspace = "m-1" }))
+o.bind("SUPER + RIGHT", "Next workspace on this monitor", hl.dsp.focus({ workspace = "m+1" }))
+
+-- Change the focused monitor without moving the active window. The inversion
+-- is intentional: the arrows follow the logical workspace-number direction.
+hl.unbind("SUPER + CTRL + LEFT")
+hl.unbind("SUPER + CTRL + RIGHT")
+o.bind("SUPER + CTRL + LEFT", "Focus monitor on the right", hl.dsp.focus({ monitor = "r" }))
+o.bind("SUPER + CTRL + RIGHT", "Focus monitor on the left", hl.dsp.focus({ monitor = "l" }))
+-- <<< hyprland-workspaces-6-10 END <<<

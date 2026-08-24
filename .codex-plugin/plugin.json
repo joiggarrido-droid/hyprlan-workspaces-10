@@ -1,0 +1,34 @@
+{
+  "name": "hyprland-workspaces-6-10",
+  "version": "0.1.0",
+  "description": "Configura dos monitores de Hyprland con workspaces persistentes 1-5 y 6-10; la tecla 0 representa el workspace 10.",
+  "author": {
+    "name": "Hyprland Workspaces contributors"
+  },
+  "license": "MIT",
+  "keywords": [
+    "hyprland",
+    "omarchy",
+    "monitores",
+    "workspaces",
+    "linux"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Workspaces Hyprland 6–10",
+    "shortDescription": "Dos monitores con workspaces 1–5 y 6–10.",
+    "longDescription": "Configura el layout de dos monitores en Omarchy/Hyprland, deja persistentes los workspaces 1–5 y 6–10, y conserva la navegación por monitor. La tecla 0 se asigna al workspace 10.",
+    "developerName": "Hyprland Workspaces contributors",
+    "category": "Productivity",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "brandColor": "#7C3AED",
+    "defaultPrompt": [
+      "Instalá los workspaces 6–10 en mi segundo monitor.",
+      "Adaptá este layout a mis salidas HDMI y DisplayPort.",
+      "Revisá los atajos de monitor sin mover ventanas."
+    ]
+  }
+}
